@@ -1,0 +1,479 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #f48fb1;
+  --pink-light: #fce4ec;
+  --pink-dark: #c2185b;
+  --purple: #ba68c8;
+  --purple-light: #f3e5f5;
+  --green: #66bb6a;
+  --green-light: #e8f5e9;
+  --text: #3d2b3b;
+  --text-light: #9e7f98;
+  --bg: #fdf5fb;
+  --card-bg: #ffffff;
+  --border: #f0d6e8;
+  --shadow: rgba(194, 24, 91, 0.08);
+}
+
+body {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Layout ─────────────────────────────── */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Header ──────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #e91e8c, #9c27b0);
+  color: white;
+  padding: 20px 16px 16px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-sub {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* ─── Navigation ──────────────────────────── */
+.nav {
+  display: flex;
+  background: white;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex: 1;
+  min-width: 64px;
+  padding: 10px 6px 8px;
+  border: none;
+  background: none;
+  color: var(--text-light);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-btn.active {
+  color: var(--pink-dark);
+  border-bottom-color: var(--pink-dark);
+}
+
+.nav-icon { font-size: 20px; }
+.nav-title { font-size: 11px; font-weight: 600; }
+
+/* ─── Main content ────────────────────────── */
+.main {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+}
+
+.tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tab-header h2 {
+  font-size: 20px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tab-header h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ─── Cards ───────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 12px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card.card-done {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+.card.completed {
+  opacity: 0.55;
+}
+
+.card.compact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.card.journal-card p {
+  font-size: 15px;
+  color: var(--text);
+  margin-top: 6px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.card h4 {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ─── Typography ──────────────────────────── */
+.subtitle    { font-size: 13px; color: var(--text-light); }
+.detail      { font-size: 14px; margin-top: 4px; }
+.notes       { font-size: 14px; color: var(--text-light); font-style: italic; margin-top: 8px; }
+.dates       { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+.date-label  { font-size: 12px; color: var(--text-light); }
+.helper-text { font-size: 13px; color: var(--text-light); margin-top: 6px; }
+.empty-msg   { color: var(--text-light); text-align: center; padding: 40px 20px; font-size: 15px; }
+.section-title { font-size: 14px; color: var(--text-light); font-weight: 600; margin-bottom: 4px; }
+.label       { font-size: 13px; color: var(--text-light); }
+
+/* ─── Forms ───────────────────────────────── */
+.form-card {
+  background: var(--pink-light);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid var(--pink);
+}
+
+.form-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--pink-dark);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  padding: 9px 12px;
+  border: 1.5px solid var(--pink);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: var(--pink-dark);
+}
+
+.card .form-row input,
+.card .form-row select,
+.card .form-row textarea {
+  border-color: var(--border);
+}
+
+.card .form-row input:focus,
+.card .form-row select:focus,
+.card .form-row textarea:focus {
+  border-color: var(--pink-dark);
+}
+
+.inline-inputs { display: flex; gap: 8px; }
+.inline-inputs input  { flex: 1; }
+.inline-inputs select { width: 110px; flex-shrink: 0; }
+
+.time-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.time-row input { width: 130px !important; }
+
+.result-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+.result-row select,
+.result-row input { flex: 1; }
+
+.result-value-input { max-width: 80px !important; flex: 0 0 80px !important; }
+.result-unit-input  { max-width: 70px !important; flex: 0 0 70px !important; }
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ─── Buttons ─────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-secondary {
+  background: white;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-del {
+  background: none;
+  border: none;
+  color: #d0b0c8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+  border-radius: 6px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-del:hover { color: #e74c3c; }
+
+.btn-check {
+  background: var(--green);
+  color: white;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-check:hover { opacity: 0.8; }
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--pink-dark);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+  font-family: inherit;
+  text-align: right;
+}
+
+/* ─── Medication badges ────────────────────── */
+.times-today {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.time-badge {
+  background: var(--purple-light);
+  border: 1.5px solid var(--purple);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.time-badge.taken {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+/* ─── Test results grid ────────────────────── */
+.results-grid {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-item:last-child { border-bottom: none; }
+
+.result-name { font-size: 14px; color: var(--text-light); }
+.result-val  { font-size: 15px; font-weight: 700; color: var(--pink-dark); }
+
+/* ─── Pregnancy week display ──────────────── */
+.week-display {
+  text-align: center;
+  padding: 28px 20px;
+  background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+}
+
+.week-number {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  line-height: 1;
+}
+
+.week-label {
+  font-size: 18px;
+  color: var(--text);
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.week-info {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.progress-bar {
+  background: var(--border);
+  border-radius: 10px;
+  height: 10px;
+  margin: 18px 0 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--pink-dark), var(--purple));
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.progress-label { font-size: 12px; color: var(--text-light); }
+
+/* ─── Baby card ───────────────────────────── */
+.baby-card .week-label.baby-age { font-size: 15px; font-weight: 400; color: var(--text-light); }
+.baby-card .week-sub { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+/* ─── Feeding log ─────────────────────────── */
+.feed-icon { font-size: 22px; flex-shrink: 0; }
+
+.feed-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.feed-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pink-dark);
+  flex-shrink: 0;
+}
+
+/* ─── Past appointments ───────────────────── */
+.past-section { margin-top: 4px; }
