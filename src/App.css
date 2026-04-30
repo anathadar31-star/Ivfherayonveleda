@@ -356,32 +356,101 @@ body {
   text-align: right;
 }
 
-/* ─── Medication badges ────────────────────── */
-.times-today {
+/* ─── Notification banner ─────────────────── */
+.notif-banner {
+  background: var(--purple-light);
+  border: 1.5px solid var(--purple);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.notif-banner.notif-ok {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.notif-banner.notif-warn {
+  background: #fff3e0;
+  border-color: #ff9800;
+  color: #e65100;
+}
+
+.btn-notif {
+  background: var(--purple);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+/* ─── Daily summary ───────────────────────── */
+.summary-card {
+  background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+  border-radius: 12px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 8px;
+  border: 1px solid var(--border);
 }
 
-.time-badge {
+.summary-text  { font-size: 15px; color: var(--text); }
+.summary-count { font-size: 22px; font-weight: 800; color: var(--pink-dark); }
+.summary-done  { font-size: 14px; color: var(--green); font-weight: 700; margin-right: auto; }
+
+/* ─── Dose buttons ────────────────────────── */
+.doses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dose-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   background: var(--purple-light);
   border: 1.5px solid var(--purple);
-  color: var(--text);
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 13px;
+  border-radius: 10px;
+  padding: 10px 14px;
   cursor: pointer;
-  transition: all 0.2s;
   font-family: inherit;
+  text-align: right;
+  transition: all 0.2s;
 }
 
-.time-badge.taken {
-  background: var(--green);
+.dose-btn.dose-taken {
+  background: var(--green-light);
   border-color: var(--green);
-  color: white;
 }
+
+.dose-icon { font-size: 22px; flex-shrink: 0; }
+
+.dose-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dose-time   { font-size: 16px; font-weight: 700; color: var(--text); }
+.dose-status { font-size: 12px; color: var(--text-light); }
+
+.dose-btn.dose-taken .dose-status { color: var(--green); font-weight: 600; }
 
 /* ─── Test results grid ────────────────────── */
 .results-grid {
