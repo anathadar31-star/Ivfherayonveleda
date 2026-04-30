@@ -546,3 +546,20 @@ body {
 
 /* ─── Past appointments ───────────────────── */
 .past-section { margin-top: 4px; }
+
+/* ─── Tomorrow highlight ──────────────────── */
+.card.card-tomorrow {
+  border-color: #ff9800;
+  background: #fff8f0;
+}
+
+.tomorrow-badge {
+  display: inline-block;
+  background: #ff9800;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}

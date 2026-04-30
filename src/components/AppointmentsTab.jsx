@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useStorage, formatDate, today } from '../utils'
 
 const TYPES = [
@@ -12,14 +12,59 @@ const EMPTY_FORM = {
   date: today(), time: '09:00', notes: ''
 }
 
+function scheduleApptReminder(appt) {
+  if (!navigator.serviceWorker?.controller) return
+
+  const apptDate = new Date(appt.date + 'T12:00:00')
+  const reminder = new Date(apptDate)
+  reminder.setDate(reminder.getDate() - 1)
+  reminder.setHours(20, 0, 0, 0)
+
+  const delay = reminder - new Date()
+  if (delay <= 0) return
+
+  const body = [
+    appt.time && `בשעה ${appt.time}`,
+    appt.doctor && `עם ${appt.doctor}`,
+    appt.clinic && `ב${appt.clinic}`,
+  ].filter(Boolean).join(' · ')
+
+  navigator.serviceWorker.controller.postMessage({
+    type: 'SCHEDULE_ONCE',
+    id: `appt-${appt.id}`,
+    title: `📅 מחר יש לך תור: ${appt.type}`,
+    body: body || 'אל תשכחי!',
+    delay,
+  })
+}
+
+function scheduleAllApptReminders(appointments) {
+  appointments.filter(a => !a.completed).forEach(scheduleApptReminder)
+}
+
 export default function AppointmentsTab() {
   const [appointments, setAppointments] = useStorage('ivf_appointments', [])
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [notifStatus, setNotifStatus] = useState(
+    'Notification' in window ? Notification.permission : 'unsupported'
+  )
+
+  const enableNotifications = async () => {
+    if (!('Notification' in window)) return
+    const perm = await Notification.requestPermission()
+    setNotifStatus(perm)
+    if (perm === 'granted') scheduleAllApptReminders(appointments)
+  }
+
+  useEffect(() => {
+    if (notifStatus === 'granted') scheduleAllApptReminders(appointments)
+  }, [appointments, notifStatus])
 
   const addAppt = () => {
     if (!form.date) return
-    setAppointments([...appointments, { ...form, id: Date.now(), completed: false }])
+    const newAppt = { ...form, id: Date.now(), completed: false }
+    setAppointments([...appointments, newAppt])
     setShowForm(false)
     setForm(EMPTY_FORM)
   }
@@ -29,13 +74,16 @@ export default function AppointmentsTab() {
 
   const deleteAppt = (id) => setAppointments(appointments.filter(a => a.id !== id))
 
-  const sorted = [...appointments].sort((a, b) => {
-    const da = a.date + a.time
-    const db = b.date + b.time
-    return da.localeCompare(db)
-  })
+  const sorted = [...appointments].sort((a, b) =>
+    (a.date + a.time).localeCompare(b.date + b.time)
+  )
   const upcoming = sorted.filter(a => !a.completed)
   const past = sorted.filter(a => a.completed)
+
+  // Check if appointment is tomorrow
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  const tomorrowStr = tomorrow.toISOString().split('T')[0]
 
   return (
     <div className="tab-content">
@@ -45,6 +93,26 @@ export default function AppointmentsTab() {
           + הוסיפי תור
         </button>
       </div>
+
+      {/* Notification banner */}
+      {notifStatus === 'default' && (
+        <div className="notif-banner">
+          <span>🔔 לקבל תזכורת יום לפני כל תור?</span>
+          <button className="btn-notif" onClick={enableNotifications}>
+            הפעילי
+          </button>
+        </div>
+      )}
+      {notifStatus === 'granted' && (
+        <div className="notif-banner notif-ok">
+          ✓ תקבלי תזכורת ב-20:00 לפני כל תור
+        </div>
+      )}
+      {notifStatus === 'denied' && (
+        <div className="notif-banner notif-warn">
+          ⚠️ חסמת התראות — אפשרי אותן בהגדרות הדפדפן
+        </div>
+      )}
 
       {showForm && (
         <div className="form-card">
@@ -113,27 +181,31 @@ export default function AppointmentsTab() {
         <p className="empty-msg">אין תורים קרובים 📅</p>
       )}
 
-      {upcoming.map(appt => (
-        <div key={appt.id} className="card">
-          <div className="card-header">
-            <div>
-              <h3>{appt.type}</h3>
-              <span className="subtitle">{formatDate(appt.date)} בשעה {appt.time}</span>
+      {upcoming.map(appt => {
+        const isTomorrow = appt.date === tomorrowStr
+        return (
+          <div key={appt.id} className={`card ${isTomorrow ? 'card-tomorrow' : ''}`}>
+            {isTomorrow && <div className="tomorrow-badge">⏰ מחר!</div>}
+            <div className="card-header">
+              <div>
+                <h3>{appt.type}</h3>
+                <span className="subtitle">{formatDate(appt.date)} בשעה {appt.time}</span>
+              </div>
+              <div className="card-actions">
+                <button
+                  className="btn-check"
+                  title="סמני כבוצע"
+                  onClick={() => toggleCompleted(appt.id)}
+                >✓</button>
+                <button className="btn-del" onClick={() => deleteAppt(appt.id)}>✕</button>
+              </div>
             </div>
-            <div className="card-actions">
-              <button
-                className="btn-check"
-                title="סמני כבוצע"
-                onClick={() => toggleCompleted(appt.id)}
-              >✓</button>
-              <button className="btn-del" onClick={() => deleteAppt(appt.id)}>✕</button>
-            </div>
+            {appt.doctor && <p className="detail">👩‍⚕️ {appt.doctor}</p>}
+            {appt.clinic && <p className="detail">📍 {appt.clinic}</p>}
+            {appt.notes && <p className="notes">{appt.notes}</p>}
           </div>
-          {appt.doctor && <p className="detail">👩‍⚕️ {appt.doctor}</p>}
-          {appt.clinic && <p className="detail">📍 {appt.clinic}</p>}
-          {appt.notes && <p className="notes">{appt.notes}</p>}
-        </div>
-      ))}
+        )
+      })}
 
       {past.length > 0 && (
         <div className="past-section">
